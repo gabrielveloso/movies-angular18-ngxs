@@ -1,0 +1,19 @@
+@if (movie(); as m) {
+<div class="movie-details">
+	<div>
+		<img [src]="m.image.url" [alt]="m.title" width="200" />
+	</div>
+	<div>
+		<h1>{{ m.title }}</h1>
+		<div>Genres: {{ m.genres.join(', ') }}</div>
+		<div>Popularity: {{ m.popularity | number : '1.2-2' }}</div>
+		<div>Budget: {{ m.budget | currency : 'EUR' }}</div>
+		<div>Runtime: {{ m.runtime }}</div>
+		<div>Released: {{ m.released }}</div>
+	</div>
+</div>
+} @else {
+<div>
+	<p>Movie not found.</p>
+</div>
+}

@@ -1,9 +1,13 @@
-<h1 class="app-home__title">Home</h1>
+<h1 class="title">Most popular movies</h1>
 
-<div class="app-home__content">
-	<div class="app-home__json-data-container">
-		<code class="app-home__json-data">
-			{{ movieData$ | async | json }}
-		</code>
+<div class="movies-container">
+	@for (movie of most10PopularMovies(); track movie.id) {
+	<div class="movie-card">
+			<div>
+				<h2>{{ movie.title }}</h2>
+				<p>Popularity: {{ movie.popularity }}</p>
+				<p>Genres: {{ movie.genres.join(', ') }}</p>
+			</div>			
 	</div>
+	}
 </div>

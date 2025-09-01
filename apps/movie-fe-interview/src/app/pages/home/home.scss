@@ -1,17 +1,24 @@
-@import '@app/colors';
-@import '@app/mixins';
 
-.app-home {
-	&__title {
-		text-align: center;
-	}
 
-	&__json-data-container {
-		background-color: $black;
-		color: $white;
+.title {
+	text-align: center;
+	margin: 10px 0 20px 0;
+}
 
-		@include breakpoint('xsmall') {
-			color: $neon-green;
+.movies-container {
+	.movie-card {
+		border: 1px solid #ccc;
+		border-radius: 4px;
+		padding: 10px;
+		margin: 10px 0;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+		a {
+			text-decoration: none;
+			color: inherit;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
 		}
 	}
 }

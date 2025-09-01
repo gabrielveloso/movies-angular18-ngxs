@@ -1,1 +1,22 @@
-<router-outlet></router-outlet>
+<div id="mySidebar" class="side-menu">
+	<a routerLink="/">Home</a>
+	<a routerLink="/movies">Movies</a>
+</div>
+<div id="main" class="main-content">
+	<router-outlet></router-outlet>
+
+    <footer class="last-visited">
+		<h3>Last Visited</h3>
+		<div class="last-visited-list">
+			@for (movie of lastVisitedMovies(); track movie.id) {
+				<a [routerLink]="['/movies', movie.slug]">
+					<img [src]="movie.image.url" [alt]="movie.title" width="40" />
+					<span>{{ movie.title }}</span>
+				</a>
+			}
+			@if (!lastVisitedMovies().length) {
+				<span>No movies visited yet.</span>
+			}
+		</div>
+	</footer>
+</div>
